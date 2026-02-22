@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistes - Techno Culture</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Toast styles */
+        #toast-container { 
+            position: fixed; 
+            right: 18px; 
+            bottom: 18px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            z-index: 9999; 
+        }
+        .toast { 
+            background: #111; 
+            color: #fff; 
+            padding: 12px 18px; 
+            border-radius: 8px; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.7); 
+            border-left: 6px solid #1DB954; /* Couleur Spotify */
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="artists-page">
+
+    <div id="toast-container"></div>
+
+    <!-- Menu Dépliant -->
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="close-menu" class="close-btn">FERMER ×</button>
+        <nav class="menu-links">
+            <a href="index.html">Accueil</a>
+            <a href="artistes.html">Artistes</a>
+            <a href="decouvrir.html">Découvrir</a>
+            <a href="apropos.html">À Propos</a>
+        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <button id="open-menu" class="open-btn">MENU ▾</button>
+        <div class="logo-container">
+            <img src="../médias/images/Logo.png" alt="Logo" class="logo">
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="content-wrapper">
+        <p class="subtitle">Les Ambassadeurs</p>
+        
+        <!-- Nom de l'artiste dynamique -->
+        <h2 id="artist-name" class="artist-name-display">Funk Assault</h2>
+
+        <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Slide 1: Hardgroove -->
+                <div class="carousel-slide" data-name="Funk Assault" data-spotify="https://open.spotify.com/intl-fr/artist/4co7BBd7t3IVJRceTLfe4I">
+                    <img src="../médias/images/funk-assault.jpg" alt="Funk Assault">
+                    <p class="style-label">Style : Hardgroove</p>
+                </div>
+                <!-- Slide 2: Acid Techno -->
+                <div class="carousel-slide" data-name="Richie Hawtin" data-spotify="https://open.spotify.com/intl-fr/artist/3AhwIUus3pIaA3CvYBEtpy">
+                    <img src="../médias/images/richie-hawtin.jpg" alt="Richie Hawtin">
+                    <p class="style-label">Style : Minimal</p>
+                </div>
+                <!-- Slide 3: Trance -->
+                <div class="carousel-slide" data-name="Pegassi" data-spotify="https://open.spotify.com/intl-fr/artist/2A4uiWrfuBpVFugyvxAt4c">
+                    <img src="../médias/images/Pegassi.jpg" alt="Pegassi">
+                    <p class="style-label">Style : Acid Techno</p>
+                </div>
+                <!-- Slide 4: Trance 2 -->
+                <div class="carousel-slide" data-name="Above & Beyond" data-spotify="https://open.spotify.com/intl-fr/artist/10gzBoINW3cLJfZUka8Zoe">
+                    <img src="../médias/images/Above&Beyond.jpg" alt="Above & Beyond">
+                    <p class="style-label">Style : Trance</p>
+                </div>
+                <!-- Slide 5: House -->
+                <div class="carousel-slide" data-name="Peggy Gou" data-spotify="https://open.spotify.com/intl-fr/artist/2mLA48B366zkELXYx7hcDN">
+                    <img src="../médias/images/peggy-gou.jpg" alt="Peggy Gou">
+                    <p class="style-label">Style : House</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lien Spotify avec Toaster -->
+        <div style="margin-top: 10px;">
+            <button id="spotify-trigger" class="nav-btn" style="display: inline-block; text-decoration: none; background: rgba(30, 215, 96, 0.2); border-color: #1ED760;">
+                PROFIL SPOTIFY
+            </button>
+        </div>
+
+        <!-- Boutons de navigation -->
+        <div class="carousel-nav">
+            <button class="nav-btn" id="prev-btn">PRÉCÉDENT</button>
+            <button class="nav-btn" id="next-btn">SUIVANT</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <nav class="footer-nav">
+            <a href="index.html">Accueil</a>
+            <a href="artistes.html">Artistes</a>
+            <a href="decouvrir.html">Découvrir</a>
+            <a href="apropos.html">À Propos</a>
+        </nav>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // --- TOAST LOGIC ---
+        const toastContainer = document.getElementById('toast-container');
+        function toast(msg, type='info', ms=3000){
+            const el = document.createElement('div'); 
+            el.className='toast'; 
+            el.innerText = msg;
+            el.style.borderLeftColor = type === 'spotify' ? '#1DB954' : '#ffa500';
+            toastContainer.appendChild(el);
+            setTimeout(()=>{ 
+                el.style.transition='transform 300ms, opacity 300ms'; 
+                el.style.transform='translateX(18px)'; 
+                el.style.opacity='0'; 
+                setTimeout(()=>el.remove(),500); 
+            }, ms);
+        }
+
+
+        // --- CAROUSEL LOGIC ---
+        const track = document.getElementById('carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.getElementById('next-btn');
+        const prevButton = document.getElementById('prev-btn');
+        const nameDisplay = document.getElementById('artist-name');
+        const spotifyBtn = document.getElementById('spotify-trigger');
+        
+        let currentIndex = 0;
+
+        function updateCarousel(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            const currentSlide = slides[index];
+            nameDisplay.textContent = currentSlide.getAttribute('data-name');
+        }
+
+        // Action Spotify avec Toast
+        spotifyBtn.addEventListener('click', () => {
+            const currentSlide = slides[currentIndex];
+            const url = currentSlide.getAttribute('data-spotify');
+            const artist = currentSlide.getAttribute('data-name');
+            
+            toast(`Redirection vers Spotify : ${artist}...`, 'spotify', 2000);
+            
+            // On attend la fin du toast avant d'ouvrir
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1000);
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel(currentIndex);
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel(currentIndex);
+        });
+
+        updateCarousel(0);
+    </script>
+</body>
+</html>

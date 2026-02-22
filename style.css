@@ -1,0 +1,395 @@
+/* --- Variables de Design --- */
+:root {
+    --primary-purple: #6D28D9;
+    --light-purple: #7C3AED;
+    --spotify-green: #1ED760;
+    --terminal-orange: #ffa500;
+    --overlay-black: rgba(0, 0, 0, 0.95);
+    --text-white: #ffffff;
+    --border-soft: rgba(255, 255, 255, 0.15);
+    --transition-speed: 0.3s;
+    --max-width: 1200px;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at center, var(--light-purple) 0%, var(--primary-purple) 100%);
+    background-attachment: fixed;
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Menu Mobile (Overlay) --- */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay-black);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(100%);
+    transition: transform var(--transition-speed) ease-in-out;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    text-align: center;
+}
+
+.menu-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 300;
+    transition: color var(--transition-speed);
+}
+
+.menu-links a:hover {
+    color: var(--primary-purple);
+}
+
+/* --- Header --- */
+.main-header {
+    height: 80px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.open-btn {
+    height: 100%;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-soft);
+    color: white;
+    padding-right: 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    transition: opacity var(--transition-speed);
+}
+
+.open-btn:hover {
+    opacity: 0.7;
+}
+
+.logo-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- Contenu Principal --- */
+.content-wrapper {
+    flex-grow: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 80px 30px;
+    text-align: center;
+    width: 100%;
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.main-title {
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 60px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.main-title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+/* --- Grilles de texte et genres --- */
+.text-grid {
+    display: grid;
+    gap: 60px;
+    text-align: justify;
+    opacity: 0.9;
+    font-size: 1.1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .text-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.genres-grid, .team-container {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-top: 40px;
+}
+
+.genre-card {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-soft);
+    padding: 40px 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform var(--transition-speed), background var(--transition-speed), border-color var(--transition-speed);
+    border-radius: 4px;
+}
+
+.genre-card:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.4);
+}
+
+.genre-card h2, .member-name {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.bpm-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    border-radius: 2px;
+}
+
+/* --- Carrousel Artistes --- */
+.artist-name-display {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+    font-weight: 300;
+    min-height: 1.2em;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.style-label {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* --- Boutons --- */
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    color: white;
+    padding: 10px 25px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    transition: all var(--transition-speed);
+    text-decoration: none;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: var(--primary-purple);
+}
+
+/* --- Modale Terminal de Briefing --- */
+#briefing-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.briefing-content {
+    background: #111; 
+    border: 2px solid var(--terminal-orange); 
+    padding: 40px;
+    width: 90%;
+    max-width: 450px; 
+    border-radius: 4px; 
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.2);
+    text-align: center;
+}
+
+.day-tag {
+    display: block;
+    color: var(--terminal-orange);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.briefing-content h1 { 
+    color: var(--terminal-orange); 
+    font-size: 24px; 
+    margin-bottom: 20px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+}
+
+.briefing-body {
+    color: #eee;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    text-align: left;
+    margin-bottom: 30px;
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    border-left: 2px solid var(--terminal-orange);
+}
+
+.start-btn {
+    background: transparent;
+    border: 1px solid var(--terminal-orange);
+    color: var(--terminal-orange);
+    padding: 12px 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    background: var(--terminal-orange);
+    color: #000;
+}
+
+/* --- Toasts --- */
+#toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 10000; }
+.toast { 
+    background: #111; color: #fff; padding: 10px 14px; border-radius: 8px; 
+    box-shadow: 0 8px 24px rgba(0,0,0,0.7); border-left: 6px solid var(--terminal-orange); 
+    text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;
+}
+
+/* --- Footer --- */
+.main-footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 40px 20px;
+    margin-top: auto;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+}
+
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity var(--transition-speed);
+}
+
+.footer-nav a:hover {
+    opacity: 1;
+}
